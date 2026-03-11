@@ -1,0 +1,323 @@
+Array Generation methods:
+const products = Array.from({ length: 100 }, (_, index) => {
+  const hasExtraInfo = Math.random() > 0.5;
+
+  return {
+    id: index + 1,
+    basicInfo: {
+      name: `Product ${index + 1}`,
+      description: `Description for product ${index + 1}`,
+      category: ["Electronics", "Clothing", "Home", "Sports"][index % 4],
+    },
+    pricing: {
+      price: Number((Math.random() * 100).toFixed(2)),
+      currency: "USD",
+      discount: Math.random() > 0.7 ? Number((Math.random() * 20).toFixed(2)) : 0,
+    },
+    inventory: {
+      stock: Math.floor(Math.random() * 200),
+      warehouse: `WH-${(index % 5) + 1}`,
+      status: Math.random() > 0.2 ? "in-stock" : "out-of-stock",
+    },
+    extraInfo: hasExtraInfo
+      ? {
+          manufacturer: `Manufacturer ${(index % 10) + 1}`,
+          warrantyYears: Math.floor(Math.random() * 5) + 1,
+          rating: Number((Math.random() * 5).toFixed(1)),
+        }
+      : null,
+  };
+});
+
+Tasks:
+Great 👍 Since you already have a `products` array (50 elements, nested objects, nullable `extraInfo`), here is a **structured task set** designed to evaluate a strong JS developer's skills in:
+
+* Data types
+* Functions
+* Arrays
+* Objects
+* Strings
+* Numbers
+* Operators
+* Loops
+* Conditional logic
+
+The tasks gradually increase in difficulty.
+
+---
+
+# 🟢 Level 1 – Fundamentals (Data Types, Loops, Conditions)
+
+### 1️⃣ Count In-Stock Products
+
+Return the total number of products where:
+
+```js
+inventory.status === "in-stock"
+```
+
+---
+
+### 2️⃣ Get All Product Names
+
+Return an array containing only product names.
+
+Expected result:
+
+```js
+["Product 1", "Product 2", ...]
+```
+
+---
+
+### 3️⃣ Find Products With `extraInfo === null`
+
+Return all products where `extraInfo` is `null`.
+
+---
+
+### 4️⃣ Calculate Total Stock
+
+Return the total stock count of all products combined.
+
+---
+
+### 5️⃣ Get Products Above $50
+
+Return products where:
+
+```js
+pricing.price > 50
+```
+
+---
+
+# 🟡 Level 2 – Array Methods & Object Handling
+
+### 6️⃣ Apply Discounted Price
+
+Create a new array where each product includes:
+
+```js
+finalPrice = price - discount
+```
+
+Do NOT mutate the original array.
+
+---
+
+### 7️⃣ Group Products by Category
+
+Return an object like:
+
+```js
+{
+  Electronics: [...],
+  Clothing: [...],
+  Home: [...],
+  Sports: [...]
+}
+```
+
+---
+
+### 8️⃣ Find Average Product Rating
+
+Calculate the average rating of products that have `extraInfo`.
+
+Ignore products where `extraInfo === null`.
+
+---
+
+### 9️⃣ Get Low Stock Products
+
+Return products where:
+
+```js
+inventory.stock < 20
+```
+
+---
+
+### 🔟 Sort Products by Price (Descending)
+
+Return a new sorted array.
+
+---
+
+# 🟠 Level 3 – Advanced Logic & Transformations
+
+### 1️⃣1️⃣ Find Most Expensive Product Per Category
+
+Return:
+
+```js
+{
+  Electronics: {...},
+  Clothing: {...},
+  ...
+}
+```
+
+---
+
+### 1️⃣2️⃣ Transform to Inventory Report Format
+
+Return:
+
+```js
+[
+  {
+    productName: "Product 1",
+    stockStatus: "LOW" | "OK" | "OUT",
+    totalValue: stock * finalPrice
+  }
+]
+```
+
+Rules:
+
+* LOW → stock < 20
+* OUT → stock === 0
+* OK → otherwise
+
+---
+
+### 1️⃣3️⃣ Search Products by Name (Case-Insensitive)
+
+Create function:
+
+```js
+searchProducts(products, searchText)
+```
+
+Must:
+
+* Ignore case
+* Handle partial match
+* Trim input
+
+---
+
+### 1️⃣4️⃣ Validate Product Structure
+
+Create function:
+
+```js
+validateProduct(product)
+```
+
+Check:
+
+* price must be number
+* stock must be number
+* name must be non-empty string
+* discount cannot exceed price
+* If extraInfo exists → rating must be between 0–5
+
+Return:
+
+```js
+true / false
+```
+
+---
+
+# 🔴 Level 4 – Challenging Tasks (Deep Skills)
+
+### 1️⃣5️⃣ Detect Data Inconsistencies
+
+Return products where:
+
+* status is `"in-stock"` but stock === 0
+* discount > price
+* rating > 5
+* negative price
+
+---
+
+### 1️⃣6️⃣ Build Analytics Summary
+
+Return:
+
+```js
+{
+  totalProducts,
+  totalStock,
+  totalInventoryValue,
+  averagePrice,
+  mostExpensiveProduct,
+  leastExpensiveProduct,
+  categoryCounts: { ... }
+}
+```
+
+---
+
+### 1️⃣7️⃣ Remove Duplicates by Name
+
+If duplicates exist, keep the one with:
+
+* Higher rating
+* If rating equal → higher stock
+
+---
+
+### 1️⃣8️⃣ Deep Clone Without JSON.parse(JSON.stringify())
+
+Write a custom deep clone function that handles:
+
+* Objects
+* Arrays
+* Null
+* Primitive types
+
+---
+
+# 🧠 Bonus (For Senior-Level Developers)
+
+### 1️⃣9️⃣ Create a Dynamic Query Engine
+
+Implement:
+
+```js
+queryProducts(products, {
+  minPrice,
+  maxPrice,
+  category,
+  inStockOnly,
+  minRating
+})
+```
+
+Should dynamically filter based on provided options.
+
+---
+
+### 2️⃣0️⃣ Create Custom Reduce Implementation
+
+Implement:
+
+```js
+myReduce(array, callback, initialValue)
+```
+
+Without using built-in `.reduce()`.
+
+---
+
+# 💡 What This Tests
+
+| Skill        | Covered                      |
+| ------------ | ---------------------------- |
+| Data Types   | null handling, type checking |
+| Loops        | for, forEach, reduce         |
+| Objects      | nested destructuring         |
+| Arrays       | map, filter, reduce, sort    |
+| Strings      | trim, toLowerCase, includes  |
+| Numbers      | rounding, comparisons        |
+| Operators    | logical, ternary             |
+| Immutability | spread operator              |
+| Edge cases   | null, undefined              |
+
+---

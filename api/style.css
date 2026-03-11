@@ -1,0 +1,759 @@
+/* ============================================================
+   style.css — All styles for Product Manager
+   Each section is labeled so you know what it styles
+============================================================ */
+
+
+/* ---- BASIC RESET ----
+   Remove default browser spacing and fix sizing issues */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ---- PAGE BODY ---- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+  min-height: 100vh;
+}
+
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar {
+  background-color: #2563eb;
+  color: white;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.navbar-count {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+
+/* ============================================================
+   MAIN PAGE WRAPPER
+============================================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+  /* TOOLBAR — Search box + Add button row */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Search input */
+.search-box {
+  padding: 10px 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  width: 280px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-box:focus {
+  border-color: #2563eb;
+}
+
+
+/* ============================================================
+   BUTTONS
+   Different colors for different actions
+============================================================ */
+
+/* Blue = main action (Add, Save, Update) */
+.btn-blue {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-blue:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-blue:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* Green = View action */
+.btn-green {
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #6ee7b7;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-green:hover {
+  background-color: #d1fae5;
+}
+
+/* Orange = Edit action */
+.btn-orange {
+  background-color: #fff7ed;
+  color: #d97706;
+  border: 1px solid #fcd34d;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-orange:hover {
+  background-color: #fef3c7;
+}
+
+/* Red = Delete action */
+.btn-red {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-red:hover {
+  background-color: #fee2e2;
+}
+
+/* Gray = Cancel */
+.btn-gray {
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-gray:hover {
+  background-color: #e5e7eb;
+}
+
+/* Dark Red = Confirm Delete */
+.btn-darkred {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-darkred:hover {
+  background-color: #b91c1c;
+}
+
+.btn-darkred:disabled {
+  background-color: #fca5a5;
+  cursor: not-allowed;
+}
+
+
+/* ============================================================
+   PRODUCT TABLE CARD
+============================================================ */
+.table-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Card top bar with title and count */
+.table-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-card-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+}
+
+.table-card-header span {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Allows horizontal scroll on small screens */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* The HTML table itself */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+/* Column header row */
+thead th {
+  background-color: #f9fafb;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Data rows */
+tbody tr {
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.15s;
+}
+
+tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Data cells */
+td {
+  padding: 13px 16px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+/* Specific column styles */
+.td-num {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 12px;
+  width: 50px;
+}
+
+.td-name {
+  font-weight: 600;
+  color: #111;
+}
+
+.td-price {
+  color: #059669;
+  font-weight: 600;
+}
+
+.td-rating {
+  color: #d97706;
+}
+
+/* Small thumbnail image inside the table */
+.product-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f3f4f6;
+}
+
+/* Blue pill badge for category */
+.cat-badge {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Action buttons (View, Edit, Delete) in a row */
+.action-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+
+/* ============================================================
+   EMPTY / LOADING STATE (shown inside table when no data)
+============================================================ */
+.state-cell {
+  text-align: center;
+  padding: 60px 20px !important;
+  color: #9ca3af;
+}
+
+.state-emoji {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.state-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.state-sub {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+
+/* ============================================================
+   MODAL OVERLAY (dark background behind popup)
+============================================================ */
+.modal-overlay {
+  position: fixed;        /* stays fixed on screen while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);  /* semi-transparent dark background */
+  display: none;                    /* hidden by default */
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;          /* on top of everything else */
+  padding: 20px;
+}
+
+/* Adding this class with JavaScript shows the modal */
+.modal-overlay.show {
+  display: flex;
+}
+
+
+/* ============================================================
+   MODAL BOX (the white popup card)
+============================================================ */
+.modal-box {
+  background: white;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;       /* don't go taller than 90% of screen */
+  overflow-y: auto;       /* scroll inside the modal if content is tall */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: popIn 0.25s ease;
+}
+
+/* Pop-in animation when modal opens */
+@keyframes popIn {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Top bar inside modal — title + X button */
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-head h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* X close button */
+.modal-close-btn {
+  background: #f3f4f6;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Content area inside modal */
+.modal-body {
+  padding: 24px;
+}
+
+/* Footer with buttons */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 24px;
+}
+
+
+/* ============================================================
+   FORM FIELDS (inputs, textarea)
+============================================================ */
+.form-group {
+  margin-bottom: 16px;
+}
+
+/* Field label text */
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+/* Input and textarea base style */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  color: #111;
+}
+
+/* Blue border when field is focused */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2563eb;
+}
+
+/* Red border when field has a validation error */
+.form-group input.error-field,
+.form-group textarea.error-field {
+  border-color: #dc2626;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Two fields placed side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Error message shown below a field */
+.error-msg {
+  display: none;         /* hidden by default */
+  color: #dc2626;
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+/* Add this class with JS to make it visible */
+.error-msg.show {
+  display: block;
+}
+
+
+/* ============================================================
+   VIEW PRODUCT MODAL LAYOUT
+============================================================ */
+
+/* Top section: image on left, info on right */
+.view-top {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+/* Product image in view modal */
+.view-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+  background: #f3f4f6;
+}
+
+.view-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.view-price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #059669;
+  margin-bottom: 8px;
+}
+
+/* Description box with left blue border */
+.view-desc {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.7;
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border-left: 3px solid #2563eb;
+}
+
+/* 2-column info grid (Brand, Rating, Stock, ID) */
+.view-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.info-box {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.info-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  color: #9ca3af;
+  margin-bottom: 3px;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+}
+
+
+/* ============================================================
+   DELETE CONFIRMATION MODAL
+============================================================ */
+.delete-center {
+  text-align: center;
+  padding: 10px 0 20px;
+}
+
+.delete-icon {
+  font-size: 44px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.delete-center h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.delete-center p {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* Product name shown in red inside the delete message */
+.delete-name {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+
+/* ============================================================
+   API ERROR BANNER (inside modal when API call fails)
+============================================================ */
+.api-error {
+  display: none;              /* hidden by default */
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+/* Add this class with JS to show it */
+.api-error.show {
+  display: block;
+}
+
+
+/* ============================================================
+   TOAST NOTIFICATIONS (corner popup messages)
+============================================================ */
+#toast-area {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: white;
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 360px;
+  animation: slideIn 0.3s ease;
+  border-left: 4px solid #ccc;   /* colored left border based on type */
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Toast color types */
+.toast.success { border-left-color: #059669; }
+.toast.error   { border-left-color: #dc2626; }
+.toast.warning { border-left-color: #d97706; }
+
+.toast-icon {
+  font-size: 18px;
+}
+
+.toast-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.toast-msg {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+
+/* ============================================================
+   RESPONSIVE — Mobile screens (under 600px wide)
+============================================================ */
+@media (max-width: 600px) {
+
+  /* Stack toolbar items vertically */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Search box takes full width */
+  .search-box {
+    width: 100%;
+  }
+
+  /* Form fields stack vertically instead of side by side */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* View modal: stack image above info */
+  .view-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* View info grid becomes single column */
+  .view-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

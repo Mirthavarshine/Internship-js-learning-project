@@ -1,13 +1,401 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
- <!-- <script src="products.tasks.js"></script> -->
- <script src="products.analytics.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProductBase — CRUD Dashboard</title>
+     <link rel="stylesheet" href="style.css"/>
+  </head>
+  <body>
+    <!-- ── TOAST ZONE ──────────────────────────────────────────── -->
+    <div id="toastZone"></div>
 
-</body>
+    <!-- ── HEADER ──────────────────────────────────────────────── -->
+    <header>
+      <div class="logo">ProductBase</div>
+      <div class="header-badges">
+        <div class="hbadge">
+          <span class="dot"></span>
+          <span id="hInStock">— in-stock</span>
+        </div>
+        <div class="hbadge">
+          <span class="dot yellow"></span>
+          <span id="hTotal">— total</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ── DASHBOARD CARDS ─────────────────────────────────────── -->
+      <section class="dashboard">
+        <div class="stat-card">
+          <div class="label">Total Products</div>
+          <div class="value" id="statTotal">—</div>
+          <div class="sub">in dataset</div>
+          <div class="icon">📦</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="label">Total Stock</div>
+          <div class="value" id="statStock">—</div>
+          <div class="sub">units</div>
+          <div class="icon">🏭</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="label">Inventory Value</div>
+          <div class="value" id="statValue">—</div>
+          <div class="sub">USD</div>
+          <div class="icon">💰</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="label">Avg Price</div>
+          <div class="value" id="statAvgPrice">—</div>
+          <div class="sub">per product</div>
+          <div class="icon">📊</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="label">Avg Rating</div>
+          <div class="value" id="statAvgRating">—</div>
+          <div class="sub">out of 5</div>
+          <div class="icon">⭐</div>
+        </div>
+      </section>
+
+      <!-- ── WARNING BANNER ──────────────────────────────────────── -->
+      <div id="warningBanner" class="hidden">
+        ⚠️ <span id="warningText"></span>
+        <button onclick="openInconsistencyModal()">View Issues</button>
+      </div>
+
+      <!-- ── TOOLBAR ─────────────────────────────────────────────── -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products…"
+            oninput="applyFilters()"
+          />
+        </div>
+
+        <div class="cat-tabs">
+          <button
+            class="cat-tab active"
+            data-cat="All"
+            onclick="selectCategory(this)"
+          >
+            All
+          </button>
+          <button
+            class="cat-tab"
+            data-cat="Electronics"
+            onclick="selectCategory(this)"
+          >
+            Electronics
+          </button>
+          <button
+            class="cat-tab"
+            data-cat="Clothing"
+            onclick="selectCategory(this)"
+          >
+            Clothing
+          </button>
+          <button
+            class="cat-tab"
+            data-cat="Home"
+            onclick="selectCategory(this)"
+          >
+            Home
+          </button>
+          <button
+            class="cat-tab"
+            data-cat="Sports"
+            onclick="selectCategory(this)"
+          >
+            Sports
+          </button>
+        </div>
+
+        <button class="btn btn-primary" onclick="openAddModal()">
+          + Add Product
+        </button>
+      </div>
+
+      <!-- ── FILTER ROW ───────────────────────────────────────────── -->
+      <div class="filter-row">
+        <span class="filter-label">Filters:</span>
+
+        <input
+          type="number"
+          id="minPrice"
+          placeholder="Min $"
+          oninput="applyFilters()"
+          min="0"
+        />
+        <input
+          type="number"
+          id="maxPrice"
+          placeholder="Max $"
+          oninput="applyFilters()"
+          min="0"
+        />
+        <input
+          type="number"
+          id="minRating"
+          placeholder="Min ★"
+          oninput="applyFilters()"
+          min="0"
+          max="5"
+          step="0.1"
+        />
+
+        <label>
+          <input type="checkbox" id="inStockOnly" onchange="applyFilters()" />
+          In-Stock Only
+        </label>
+
+        <select id="sortSelect" onchange="applyFilters()">
+          <option value="">Sort: Default</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="stock-desc">Stock: Most</option>
+          <option value="rating-desc">Rating: Best</option>
+        </select>
+      </div>
+
+      <!-- ── TABLE HEADER ────────────────────────────────────────── -->
+      <div class="table-header">
+        <h2>All <span id="tableTitle">Products</span></h2>
+        <span class="table-count" id="tableCount"></span>
+      </div>
+
+      <!-- ── TABLE ───────────────────────────────────────────────── -->
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>SN</th>
+                <th>Product</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Final Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Rating</th>
+                <th>Warehouse</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTable">
+              <!-- Rows injected by JS -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">Total Stock:</td>
+                <td id="footStock" class="foot-val">—</td>
+                <td colspan="3">Total Value:</td>
+                <td id="footValue" class="foot-val">—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── PAGINATION ───────────────────────────────────────────── -->
+      <div class="pagination">
+        <span class="page-info" id="pageInfo"></span>
+        <div class="page-btns" id="pageBtns"></div>
+      </div>
+    </main>
+
+    <!-- ══════════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════════ -->
+
+    <!-- ADD / EDIT MODAL -->
+    <div class="overlay" id="formOverlay">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal('formOverlay')">
+          ✕
+        </button>
+        <h3 id="formTitle">Add New Product</h3>
+
+        <div class="form-grid">
+          <div class="form-group full" id="fg-name">
+            <label>Product Name *</label>
+            <input
+              type="text"
+              id="f-name"
+              placeholder="e.g. Running Shoes Pro"
+            />
+            <span class="field-error">Name is required</span>
+          </div>
+
+          <div class="form-group full" id="fg-desc">
+            <label>Description</label>
+            <textarea
+              id="f-desc"
+              placeholder="Short product description…"
+            ></textarea>
+          </div>
+
+          <div class="form-group" id="fg-price">
+            <label>Price (USD) *</label>
+            <input
+              type="number"
+              id="f-price"
+              placeholder="0.00"
+              step="0.01"
+              min="0"
+            />
+            <span class="field-error">Valid price required</span>
+          </div>
+
+          <div class="form-group" id="fg-discount">
+            <label>Discount</label>
+            <input
+              type="number"
+              id="f-discount"
+              placeholder="0.00"
+              step="0.01"
+              min="0"
+            />
+            <span class="field-error">Discount cannot exceed price</span>
+          </div>
+
+          <div class="form-group" id="fg-stock">
+            <label>Stock *</label>
+            <input type="number" id="f-stock" placeholder="0" min="0" />
+            <span class="field-error">Valid stock required</span>
+          </div>
+
+          <div class="form-group">
+            <label>Category</label>
+            <select id="f-category">
+              <option value="Electronics">Electronics</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Home">Home</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Warehouse</label>
+            <select id="f-warehouse">
+              <option>WH-1</option>
+              <option>WH-2</option>
+              <option>WH-3</option>
+              <option>WH-4</option>
+              <option>WH-5</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+            <select id="f-status">
+              <option value="in-stock">In Stock</option>
+              <option value="out-of-stock">Out of Stock</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Rating (0–5)</label>
+            <input
+              type="number"
+              id="f-rating"
+              placeholder="e.g. 4.2"
+              step="0.1"
+              min="0"
+              max="5"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Manufacturer</label>
+            <input type="text" id="f-manufacturer" placeholder="e.g. Adidas" />
+          </div>
+
+          <div class="form-group">
+            <label>Warranty (years)</label>
+            <input type="number" id="f-warranty" placeholder="1" min="0" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('formOverlay')">
+            Cancel
+          </button>
+          <button
+            class="btn btn-primary"
+            id="formSubmitBtn"
+            onclick="submitForm()"
+          >
+            Add Product
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW MODAL -->
+    <div class="overlay" id="viewOverlay">
+      <div class="modal wide">
+        <button class="modal-close" onclick="closeModal('viewOverlay')">
+          ✕
+        </button>
+        <h3 id="viewTitle">Product Details</h3>
+        <div id="viewContent">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETE CONFIRM MODAL -->
+    <div class="overlay" id="deleteOverlay">
+      <div class="modal narrow">
+        <button class="modal-close" onclick="closeModal('deleteOverlay')">
+          ✕
+        </button>
+        <h3>Confirm Delete</h3>
+        <div class="confirm-body">
+          <span class="emoji">🗑️</span>
+          <p>
+            Are you sure you want to delete<br />
+            <strong id="deleteProductName"></strong>?<br />
+            This cannot be undone.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('deleteOverlay')">
+            Cancel
+          </button>
+          <button class="btn btn-danger" id="confirmDeleteBtn">
+            Yes, Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INCONSISTENCY MODAL -->
+    <div class="overlay" id="inconOverlay">
+      <div class="modal wide">
+        <button class="modal-close" onclick="closeModal('inconOverlay')">
+          ✕
+        </button>
+        <h3>Data Issues</h3>
+        <div class="incon-list" id="inconList">
+          <!-- Injected by JS -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal('inconOverlay')">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
